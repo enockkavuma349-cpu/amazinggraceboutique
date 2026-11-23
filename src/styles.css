@@ -163,6 +163,16 @@
   --sidebar-ring: oklch(0.7 0.17 150);
 }
 
+/* Dark mode: keep pages crisp — solid surfaces, no see-through blur */
+.dark header {
+  background-color: var(--color-card);
+  backdrop-filter: none;
+}
+
+.dark .bg-card {
+  background-color: var(--color-card);
+}
+
 @layer base {
   * {
     border-color: var(--color-border);
@@ -213,6 +223,14 @@
   }
   body .text-muted-foreground {
     color: color-mix(in oklab, var(--muted-foreground) 88%, var(--foreground));
+  }
+
+  /* Dark mode: fade the pattern right back so pages stay sharp */
+  .dark body::before {
+    opacity: 0.25;
+  }
+  .dark body .bg-card {
+    background-color: var(--card);
   }
 }
 
