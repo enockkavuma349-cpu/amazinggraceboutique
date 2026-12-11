@@ -1,0 +1,16 @@
+CREATE TABLE public.products (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), slot integer NOT NULL UNIQUE CHECK (slot > 0), name text NOT NULL, category text NOT NULL CHECK (category IN ('Clothes','Watches','Perfumes','Jewelry')), subcategory text NOT NULL DEFAULT '', price integer NOT NULL CHECK (price >= 0), stock integer NOT NULL DEFAULT 0 CHECK (stock >= 0), image text, description text NOT NULL DEFAULT '', created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX products_category_slot_idx ON public.products(category,slot);
+GRANT SELECT ON public.products TO anon, authenticated;
+GRANT ALL ON public.products TO service_role;
+ALTER TABLE public.products ENABLE ROW LEVEL SECURITY;
+CREATE POLICY "Public product listings" ON public.products FOR SELECT TO anon, authenticated USING (true);
+CREATE TABLE public.product_costs (product_id uuid PRIMARY KEY REFERENCES public.products(id) ON DELETE CASCADE, unit_cost integer CHECK (unit_cost >= 0));
+GRANT ALL ON public.product_costs TO service_role;
+ALTER TABLE public.product_costs ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.order_financials (order_id uuid PRIMARY KEY REFERENCES public.orders(id) ON DELETE CASCADE, cost_total bigint, created_at timestamptz NOT NULL DEFAULT now());
+GRANT ALL ON public.order_financials TO service_role;
+ALTER TABLE public.order_financials ENABLE ROW LEVEL SECURITY;
+CREATE TABLE public.inventory_activity (id uuid PRIMARY KEY DEFAULT gen_random_uuid(), message text NOT NULL, created_at timestamptz NOT NULL DEFAULT now());
+CREATE INDEX inventory_activity_created_at_idx ON public.inventory_activity(created_at DESC);
+GRANT ALL ON public.inventory_activity TO service_role;
+ALTER TABLE public.inventory_activity ENABLE ROW LEVEL SECURITY;

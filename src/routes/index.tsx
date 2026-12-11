@@ -13,7 +13,7 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Shop clothes, watches, perfumes and fine jewelry at Amazing Grace Boutique. 200+ curated display slots, fast Kampala delivery and pay on delivery.",
+          "Shop clothes, watches, perfumes and fine jewelry at Amazing Grace Boutique. Curated products, fast Kampala delivery and pay on delivery.",
       },
       { property: "og:title", content: "Amazing Grace Boutique — Online Shop" },
       {
@@ -30,7 +30,7 @@ export const Route = createFileRoute("/")({
 const PERKS = [
   { icon: Truck, title: "Fast delivery", text: "Same-day within Kampala, 1–3 days countrywide.", to: "/delivery" },
   { icon: ShieldCheck, title: "Genuine goods", text: "Every piece is inspected before it ships.", to: "/about" },
-  { icon: Sparkles, title: "Fresh arrivals", text: "New slots filled with new stock every week.", to: "/browse" },
+  { icon: Sparkles, title: "Fresh arrivals", text: "Browse our latest products.", to: "/browse" },
   { icon: Headphones, title: "Real support", text: "Talk to a human 8am–8pm, seven days a week.", to: "/contact" },
 ] as const;
 
@@ -48,7 +48,7 @@ function HomePage() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 sm:gap-8 sm:py-14 lg:grid-cols-2 lg:py-20">
           <div>
             <span className="inline-block rounded-full bg-hero-foreground/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-hero-foreground backdrop-blur-sm sm:text-xs">
-              <span className="dark:text-bright-surface-foreground">New season · 200 slots ready</span>
+              <span className="dark:text-bright-surface-foreground">New season · Discover our collection</span>
             </span>
             <h1 className="mt-3 font-serif text-3xl font-bold leading-[1.1] text-hero-foreground [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] dark:text-bright-surface-foreground dark:[text-shadow:none] sm:mt-4 sm:text-4xl lg:text-5xl">
               Amazing Grace Boutique
@@ -91,7 +91,8 @@ function HomePage() {
         ))}
       </section>
 
-      {CATEGORIES.map((category) => (
+      {products.length === 0 && <p className="mx-auto max-w-7xl px-4 py-10 text-center text-muted-foreground">Our collection is coming soon. Products will appear here as they are added.</p>}
+      {CATEGORIES.filter(category => products.some(p => p.category === category)).map((category) => (
         <section key={category} className="mx-auto max-w-7xl px-4 py-6">
           <div className="mb-4 flex items-end justify-between">
             <h2 className="font-serif text-2xl font-bold text-foreground">{category}</h2>

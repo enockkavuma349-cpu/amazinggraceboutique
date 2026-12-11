@@ -2,12 +2,14 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ShoppingCart } from "lucide-react";
 import { SiteLayout } from "@/components/shop/SiteLayout";
 import { ProductCard, SlotImage } from "@/components/shop/ProductCard";
-import { CATALOG, formatUGX } from "@/lib/catalog";
+import { formatUGX } from "@/lib/catalog";
+import { listProducts } from "@/lib/products.functions";
 import { useShop } from "@/lib/shop-store";
 
 export const Route = createFileRoute("/product/$id")({
-  loader: ({ params }) => {
-    const base = CATALOG.find((p) => p.id === params.id);
+  loader: async ({ params }) => {
+    const products = await listProducts();
+    const base = products.find((p) => p.id === params.id);
     if (!base) throw notFound();
     return { name: base.name, category: base.category };
   },
@@ -36,6 +38,8 @@ export const Route = createFileRoute("/product/$id")({
       ],
     };
   },
+  errorComponent: () => <p className="p-8">Could not load this product. Please refresh.</p>,
+  notFoundComponent: () => <SiteLayout><p className="p-8">Product unavailable.</p></SiteLayout>,
   component: ProductPage,
 });
 

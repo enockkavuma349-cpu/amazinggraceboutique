@@ -10,3 +10,6 @@
 <!-- LOVABLE:END -->
 
 - Use the bright-surface foreground token for dark-mode text on hero and patterned page banners; keep it separate from image/overlay tokens so text corrections never recolor backgrounds.
+- Store the public catalogue in products; keep buying costs and sale-cost snapshots in private service-only tables to prevent financial data leaking through shopper queries.
+- Catalogue mutations, uploads and financial reads verify the existing admin account on the server; public pages share the products query and never use browser inventory overrides.
+- Snapshot buying costs when an order is placed; report missing costs separately and exclude delivery from gross profit to avoid presenting unknown costs as zero.

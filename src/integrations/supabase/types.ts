@@ -14,6 +14,52 @@ export type Database = {
   }
   public: {
     Tables: {
+      inventory_activity: {
+        Row: {
+          created_at: string
+          id: string
+          message: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          id?: string
+          message: string
+        }
+        Update: {
+          created_at?: string
+          id?: string
+          message?: string
+        }
+        Relationships: []
+      }
+      order_financials: {
+        Row: {
+          cost_total: number | null
+          created_at: string
+          order_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          cost_total?: number | null
+          created_at?: string
+          order_id: string
+        }
+        Update: {
+          cost_total?: number | null
+          created_at?: string
+          order_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "order_financials_order_id_fkey"
+            columns: ["order_id"]
+            isOneToOne: true
+            referencedRelation: "orders"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       orders: {
         Row: {
           created_at: string
@@ -63,6 +109,70 @@ export type Database = {
           status?: string
           subtotal?: number
           total?: number
+        }
+        Relationships: []
+      }
+      product_costs: {
+        Row: {
+          product_id: string
+          unit_cost: number | null
+        }
+        ComputedFields: never
+        Insert: {
+          product_id: string
+          unit_cost?: number | null
+        }
+        Update: {
+          product_id?: string
+          unit_cost?: number | null
+        }
+        Relationships: [
+          {
+            foreignKeyName: "product_costs_product_id_fkey"
+            columns: ["product_id"]
+            isOneToOne: true
+            referencedRelation: "products"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      products: {
+        Row: {
+          category: string
+          created_at: string
+          description: string
+          id: string
+          image: string | null
+          name: string
+          price: number
+          slot: number
+          stock: number
+          subcategory: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          description?: string
+          id?: string
+          image?: string | null
+          name: string
+          price: number
+          slot: number
+          stock?: number
+          subcategory?: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          description?: string
+          id?: string
+          image?: string | null
+          name?: string
+          price?: number
+          slot?: number
+          stock?: number
+          subcategory?: string
         }
         Relationships: []
       }

@@ -24,10 +24,10 @@ export const Route = createFileRoute("/browse")({
       {
         name: "description",
         content:
-          "Browse over 200 product slots at Amazing Grace Boutique: clothes, watches, perfumes and jewelry, filtered by category and price.",
+          "Browse our products at Amazing Grace Boutique: clothes, watches, perfumes and jewelry, filtered by category and price.",
       },
       { property: "og:title", content: "Browse All Products — Amazing Grace Boutique" },
-      { property: "og:description", content: "Filter 200+ clothes, watches, perfumes and jewelry slots." },
+      { property: "og:description", content: "Filter clothes, watches, perfumes and jewelry slots." },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
     ],
@@ -52,7 +52,8 @@ function BrowsePage() {
         (p) =>
           p.name.toLowerCase().includes(needle) ||
           p.subcategory.toLowerCase().includes(needle) ||
-          p.category.toLowerCase().includes(needle),
+          p.category.toLowerCase().includes(needle) ||
+          String(p.slot).includes(needle) || String(p.price).includes(needle),
       );
     }
     if (sort === "low") list = [...list].sort((a, b) => a.price - b.price);

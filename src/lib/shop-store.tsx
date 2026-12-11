@@ -1,5 +1,7 @@
 import * as React from "react";
-import { CATALOG, type Product } from "./catalog";
+import { type Product } from "./catalog";
+import { useSuspenseQuery } from "@tanstack/react-query";
+import { productsQuery } from "./products.query";
 
 export interface ProductOverride {
   name?: string;
@@ -69,10 +71,7 @@ export function ShopProvider({ children }: { children: React.ReactNode }) {
     }
   }, [state, hydrated]);
 
-  const products = React.useMemo(
-    () => CATALOG.map((p) => ({ ...p, ...(state.overrides[p.id] ?? {}) })),
-    [state.overrides],
-  );
+  const { data: products } = useSuspenseQuery(productsQuery());
 
   const byId = React.useMemo(() => new Map(products.map((p) => [p.id, p])), [products]);
 

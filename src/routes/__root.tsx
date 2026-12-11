@@ -12,6 +12,7 @@ import { useEffect, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { productsQuery } from "../lib/products.query";
 import { ShopProvider } from "../lib/shop-store";
 import { ScrollEffects } from "../components/shop/ScrollEffects";
 
@@ -76,6 +77,7 @@ function ErrorComponent({ error }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
+  loader: ({ context }) => context.queryClient.ensureQueryData(productsQuery()),
   head: () => ({
     meta: [
       { charSet: "utf-8" },
