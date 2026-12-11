@@ -51,10 +51,10 @@ export function HeroSlideshow() {
             loading={i === 0 ? "eager" : "lazy"}
           />
           <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-foreground/80 to-transparent p-3 pt-8 sm:p-4 sm:pt-10">
-            <span className="block font-serif text-lg font-bold text-hero-foreground sm:text-xl">
+            <span className="block font-serif text-lg font-bold text-hero-foreground dark:text-bright-surface-foreground sm:text-xl">
               {slide.category}
             </span>
-            <span className="text-[0.65rem] text-hero-foreground/80 sm:text-xs">Tap to shop this category</span>
+            <span className="text-[0.65rem] text-hero-foreground/80 dark:text-bright-surface-foreground sm:text-xs">Tap to shop this category</span>
           </span>
         </Link>
       ))}
@@ -65,7 +65,7 @@ export function HeroSlideshow() {
         onClick={() => go(index - 1)}
         className="absolute left-2 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-foreground/50 text-hero-foreground backdrop-blur-sm transition hover:bg-foreground/70 sm:size-10"
       >
-        <ChevronLeft className="size-5" />
+        <ChevronLeft className="size-5 dark:text-bright-surface-foreground" />
       </button>
       <button
         type="button"
@@ -73,7 +73,7 @@ export function HeroSlideshow() {
         onClick={() => go(index + 1)}
         className="absolute right-2 top-1/2 z-10 grid size-9 -translate-y-1/2 place-items-center rounded-full bg-foreground/50 text-hero-foreground backdrop-blur-sm transition hover:bg-foreground/70 sm:size-10"
       >
-        <ChevronRight className="size-5" />
+        <ChevronRight className="size-5 dark:text-bright-surface-foreground" />
       </button>
 
       <div className="absolute bottom-2 left-1/2 z-10 flex -translate-x-1/2 gap-1.5">

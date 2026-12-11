@@ -48,12 +48,12 @@ function HomePage() {
         <div className="relative z-10 mx-auto grid max-w-7xl items-center gap-6 px-4 py-10 sm:gap-8 sm:py-14 lg:grid-cols-2 lg:py-20">
           <div>
             <span className="inline-block rounded-full bg-hero-foreground/15 px-3 py-1 text-[0.65rem] font-semibold uppercase tracking-wider text-hero-foreground backdrop-blur-sm sm:text-xs">
-              New season · 200 slots ready
+              <span className="dark:text-bright-surface-foreground">New season · 200 slots ready</span>
             </span>
-            <h1 className="mt-3 font-serif text-3xl font-bold leading-[1.1] text-hero-foreground [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] sm:mt-4 sm:text-4xl lg:text-5xl">
+            <h1 className="mt-3 font-serif text-3xl font-bold leading-[1.1] text-hero-foreground [text-shadow:0_2px_12px_rgb(0_0_0/0.55)] dark:text-bright-surface-foreground dark:[text-shadow:none] sm:mt-4 sm:text-4xl lg:text-5xl">
               Amazing Grace Boutique
             </h1>
-            <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-hero-foreground [text-shadow:0_1px_8px_rgb(0_0_0/0.5)] sm:mt-4 sm:text-base">
+            <p className="mt-3 max-w-xl text-sm font-medium leading-relaxed text-hero-foreground [text-shadow:0_1px_8px_rgb(0_0_0/0.5)] dark:text-bright-surface-foreground dark:[text-shadow:none] sm:mt-4 sm:text-base">
               Clothes, watches, perfumes and jewelry — all in one graceful storefront. Browse the catalogue,
               fill your cart, and let us bring it to your door.
             </p>
@@ -61,13 +61,13 @@ function HomePage() {
               <Link
                 to="/browse"
                 search={{ category: "All", q: "", page: 1 }}
-                className="inline-flex min-h-[2.75rem] items-center justify-center rounded-md bg-hero-foreground px-5 py-2.5 text-sm font-semibold text-foreground hover:bg-hero-foreground/90 sm:px-6 sm:py-3"
+                className="inline-flex min-h-[2.75rem] items-center justify-center rounded-md bg-hero-foreground px-5 py-2.5 text-sm font-semibold text-foreground dark:text-bright-surface-foreground hover:bg-hero-foreground/90 sm:px-6 sm:py-3"
               >
                 Browse the shop
               </Link>
               <Link
                 to="/about"
-                className="inline-flex min-h-[2.75rem] items-center justify-center rounded-md border border-hero-foreground/30 bg-hero-foreground/10 px-5 py-2.5 text-sm font-semibold text-hero-foreground backdrop-blur-sm hover:bg-hero-foreground/20 sm:px-6 sm:py-3"
+                className="inline-flex min-h-[2.75rem] items-center justify-center rounded-md border border-hero-foreground/30 bg-hero-foreground/10 px-5 py-2.5 text-sm font-semibold text-hero-foreground dark:text-bright-surface-foreground backdrop-blur-sm hover:bg-hero-foreground/20 sm:px-6 sm:py-3"
               >
                 About us
               </Link>

@@ -26,12 +26,12 @@ export function KitengePageBanner({
     <section className={cn("kitenge-page-banner", MOTIF_CLASSES[motif])}>
       <div className="relative z-10 mx-auto flex max-w-7xl items-center gap-4 px-4 py-8 sm:py-10">
         <div className="grid size-12 shrink-0 place-items-center rounded-full border border-primary-foreground/35 bg-primary-foreground/10 backdrop-blur-sm sm:size-14">
-          <Icon className="size-6 text-primary-foreground" aria-hidden="true" />
+          <Icon className="size-6 text-primary-foreground dark:text-bright-surface-foreground" aria-hidden="true" />
         </div>
         <div>
-          <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/80">{eyebrow}</p>
-          <h1 className="mt-1 font-serif text-3xl font-bold leading-tight text-primary-foreground sm:text-4xl">{title}</h1>
-          <p className="mt-2 max-w-2xl text-sm text-primary-foreground/85 sm:text-base">{description}</p>
+          <p className="text-xs font-bold uppercase tracking-widest text-primary-foreground/80 dark:text-bright-surface-foreground">{eyebrow}</p>
+          <h1 className="mt-1 font-serif text-3xl font-bold leading-tight text-primary-foreground dark:text-bright-surface-foreground dark:[text-shadow:none] sm:text-4xl">{title}</h1>
+          <p className="mt-2 max-w-2xl text-sm text-primary-foreground/85 dark:text-bright-surface-foreground sm:text-base">{description}</p>
         </div>
       </div>
     </section>

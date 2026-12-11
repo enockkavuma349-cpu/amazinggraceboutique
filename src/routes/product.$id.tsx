@@ -13,7 +13,15 @@ export const Route = createFileRoute("/product/$id")({
   },
   head: ({ loaderData }) => {
     if (!loaderData) {
-      return { meta: [{ title: "Product unavailable — Amazing Grace Boutique" }, { name: "robots", content: "noindex" }] };
+      return { meta: [
+        { title: "Product unavailable — Amazing Grace Boutique" },
+        { name: "robots", content: "noindex" },
+        { name: "description", content: "This Amazing Grace Boutique product is unavailable." },
+        { property: "og:title", content: "Product unavailable — Amazing Grace Boutique" },
+        { property: "og:description", content: "This Amazing Grace Boutique product is unavailable." },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
+      ] };
     }
     const title = `${loaderData.name} — Amazing Grace Boutique`;
     const description = `${loaderData.name} in our ${loaderData.category} department at Amazing Grace Boutique. Order online with fast delivery in Uganda.`;
@@ -23,6 +31,8 @@ export const Route = createFileRoute("/product/$id")({
         { name: "description", content: description },
         { property: "og:title", content: title },
         { property: "og:description", content: description },
+        { property: "og:type", content: "website" },
+        { name: "twitter:card", content: "summary" },
       ],
     };
   },

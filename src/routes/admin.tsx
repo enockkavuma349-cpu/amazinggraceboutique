@@ -22,6 +22,8 @@ export const Route = createFileRoute("/admin")({
       { name: "robots", content: "noindex" },
       { property: "og:title", content: "Admin Inventory Log — Amazing Grace Boutique" },
       { property: "og:description", content: "Manage product slots, stock levels and activity history." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: AdminGate,

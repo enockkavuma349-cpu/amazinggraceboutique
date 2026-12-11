@@ -20,6 +20,8 @@ export const Route = createFileRoute("/cart")({
       },
       { property: "og:title", content: "Your Cart — Amazing Grace Boutique" },
       { property: "og:description", content: "Review your items and place your order." },
+      { property: "og:type", content: "website" },
+      { name: "twitter:card", content: "summary" },
     ],
   }),
   component: CartPage,

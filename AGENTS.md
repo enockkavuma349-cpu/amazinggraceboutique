@@ -8,3 +8,5 @@
 > Commits you push to the connected branch sync back to Lovable and show up in
 > the editor, so keep the branch in a working state.
 <!-- LOVABLE:END -->
+
+- Use the bright-surface foreground token for dark-mode text on hero and patterned page banners; keep it separate from image/overlay tokens so text corrections never recolor backgrounds.
