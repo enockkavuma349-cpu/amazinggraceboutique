@@ -23,7 +23,7 @@ export type Database = {
           delivery_address: string
           delivery_fee: number
           id: string
-          items: Json
+          items: NonNullable<Json>
           notes: string | null
           payment_method: string
           reference: string
@@ -31,6 +31,7 @@ export type Database = {
           subtotal: number
           total: number
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           customer_email?: string | null
@@ -39,7 +40,7 @@ export type Database = {
           delivery_address: string
           delivery_fee?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           payment_method: string
           reference: string
@@ -55,7 +56,7 @@ export type Database = {
           delivery_address?: string
           delivery_fee?: number
           id?: string
-          items?: Json
+          items?: NonNullable<Json>
           notes?: string | null
           payment_method?: string
           reference?: string
